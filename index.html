@@ -516,6 +516,54 @@ body.bgray .frame[data-side="b"] .s>*:not(.hl){filter:grayscale(1);transition:fi
 .nv .bk{left:18px;top:16px;width:11px;height:11px;border-left-width:1.6px;border-bottom-width:1.6px}
 .mb.bk2:before{left:13px;top:11px;width:8px;height:8px}
 
+
+/* ---------- H5 / phone layout ---------- */
+.mseg{display:none}
+@media(max-width:760px){
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.wrap{padding:0 16px}
+.hero{padding:36px 0 28px}
+.eyebrow{margin-bottom:14px}
+.goal{font-size:15px;margin-bottom:28px}
+.k3{gap:12px;margin-bottom:28px}
+.k3>div{padding:16px 18px}
+.k3 .kn{font-size:24px;margin-bottom:8px}
+.strat>div{padding:14px 18px}
+/* toolbar: two compact rows that scroll sideways */
+.bar .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px 16px 6px}
+.stw{gap:8px;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.stw::-webkit-scrollbar,.nav::-webkit-scrollbar,.screens::-webkit-scrollbar,.mx::-webkit-scrollbar{display:none}
+.stl{display:none}
+.sts{flex:none;padding:3px;gap:2px;border-radius:12px}
+.sts button{min-height:34px;padding:0 11px;font-size:14px;white-space:nowrap;gap:6px;border-radius:9px}
+.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 10px}
+.nav a{white-space:nowrap;font-size:13px;padding:4px 8px}
+.legend{display:none}
+/* sections */
+.blk{padding:40px 0 16px;scroll-margin-top:96px}
+.bh h2{font-size:23px}
+.bh .no{font-size:13px}
+.sum{font-size:15px;margin-bottom:16px}
+.cmp{flex-direction:column;align-items:stretch;gap:14px}
+/* before / after: one phone at a time, swipe or tap to switch */
+.mseg{display:flex;align-self:center;background:var(--stage);border-radius:12px;padding:3px;gap:2px}
+.mseg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--mut);min-height:36px;padding:0 16px;border-radius:9px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.mseg button i{width:8px;height:8px;border-radius:50%}
+.mseg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.screens{width:100%;max-width:none;flex:none;gap:0;padding:16px 0 18px;border-radius:18px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;scroll-margin-top:150px}
+.scr{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.scr .cap{display:none}
+.scr .frame{transform:scale(var(--k,1));transform-origin:0 0;margin:0 calc(375px*(var(--k,1) - 1)) calc(812px*(var(--k,1) - 1)) calc(42px*var(--k,1))}
+/* change notes */
+.pairs{flex:none;min-width:0;max-width:none;padding-top:0}
+.pc{padding:14px 16px}
+.pc h3{font-size:15px}
+/* matrix: swipe sideways, edge to edge */
+.mx{grid-template-columns:40px repeat(3,188px);gap:12px 14px;padding:18px 16px;margin:0 -16px;border-radius:0}
+.mx .rh2{font-size:13px}
+.end{margin-top:24px;padding:20px 0 40px}
+}
 </style>
 </head>
 <body class="m-all bgray">
@@ -816,24 +864,35 @@ set(q("m0",".mr",0),2);set(q("m0",".xp"),3);set(q("m0",".tl1 .sub"),4);set(q("m0
 const frames=[...document.querySelectorAll(".frame")];
 const attrOf=(fr)=>fr.dataset.side==="b"?"p":"m";
 function place(fr){const S=fr.querySelector(".s"),sc=S.querySelector(".sc"),inn=fr.querySelector(".mks .in"),fx=fr.querySelector(".mks .fx"),a=attrOf(fr);
-const base=S.getBoundingClientRect().top,st=sc?sc.scrollTop:0;
-const items=[...S.querySelectorAll(`[data-${a}]`)].map(el=>{const r=el.getBoundingClientRect(),inSc=!!sc&&sc.contains(el);return{n:el.dataset[a],inSc,top:r.top-base+(inSc?st:0)+Math.min(r.height,44)/2-11}});
+const sr0=S.getBoundingClientRect(),base=sr0.top,K=sr0.width/S.offsetWidth||1,st=sc?sc.scrollTop:0;
+const items=[...S.querySelectorAll(`[data-${a}]`)].map(el=>{const r=el.getBoundingClientRect(),inSc=!!sc&&sc.contains(el);return{n:el.dataset[a],inSc,top:(r.top-base)/K+(inSc?st:0)+Math.min(r.height/K,44)/2-11}});
 const lay=(arr)=>{arr.sort((x,y)=>x.top-y.top);let last=-24;for(const it of arr){if(it.top<last+26)it.top=last+26;last=it.top}return arr};
 const h=(it)=>`<span class="mk ${a==="p"?"p":""}" data-n="${it.n}" style="top:${it.top}px">${it.n}</span>`;
 inn.innerHTML=lay(items.filter(i=>i.inSc)).map(h).join("");fx.innerHTML=lay(items.filter(i=>!i.inSc)).map(h).join("");
 inn.style.transform=`translateY(${-st}px)`;
 if(sc&&!sc._b){sc._b=1;sc.addEventListener("scroll",()=>{inn.style.transform=`translateY(${-sc.scrollTop}px)`;if(fr._n)hl(fr,fr._n,false)})}}
 function hl(fr,n,auto){const S=fr.querySelector(".s");S.querySelectorAll(".hl").forEach(e=>e.remove());fr.querySelectorAll(".mk").forEach(m=>m.classList.toggle("on",m.dataset.n===n));fr._n=n;if(!n)return;
-const sc=S.querySelector(".sc"),a=attrOf(fr),el=S.querySelector(`[data-${a}="${n}"]`);if(!el)return;
-if(auto&&sc&&sc.contains(el)){const er=el.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(er.top<sr.top+8||er.bottom>sr.bottom-90){sc.scrollTop+=er.top-sr.top-140;place(fr)}}
+const sc=S.querySelector(".sc"),a=attrOf(fr),el=S.querySelector(`[data-${a}="${n}"]`);if(!el)return;const K=S.getBoundingClientRect().width/S.offsetWidth||1;
+if(auto&&sc&&sc.contains(el)){const er=el.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(er.top<sr.top+8||er.bottom>sr.bottom-90){sc.scrollTop+=(er.top-sr.top)/K-140;place(fr)}}
 const r=el.getBoundingClientRect(),f=S.getBoundingClientRect(),d=document.createElement("div");d.className="hl"+(a==="p"?" p":"");
-d.style.cssText=`left:${r.left-f.left-3}px;top:${r.top-f.top-3}px;width:${r.width+6}px;height:${r.height+6}px`;S.appendChild(d);}
+d.style.cssText=`left:${(r.left-f.left)/K-3}px;top:${(r.top-f.top)/K-3}px;width:${r.width/K+6}px;height:${r.height/K+6}px`;S.appendChild(d);}
 function activate(sec,n){sec.querySelectorAll(".pc").forEach(c=>c.classList.toggle("on",c.dataset.n===n));sec.querySelectorAll(".frame").forEach(fr=>hl(fr,n,true))}
 function refresh(){frames.forEach(place);frames.forEach(fr=>{if(fr._n)hl(fr,fr._n,false)})}
 for(const sec of document.querySelectorAll("section[data-pg]")){
 sec.addEventListener("mouseover",e=>{const t=e.target.closest(".pc,.mk");if(t&&t.dataset.n&&t.dataset.n!==sec._n){sec._n=t.dataset.n;activate(sec,t.dataset.n)}});
-sec.addEventListener("click",e=>{const t=e.target.closest(".pc");if(t){sec._n=t.dataset.n;activate(sec,t.dataset.n)}});
+sec.addEventListener("click",e=>{const t=e.target.closest(".pc,.mk");if(t&&t.dataset.n){sec._n=t.dataset.n;activate(sec,t.dataset.n);if(MQ.matches&&t.classList.contains("pc")){const scr=sec.querySelector(".screens");setTimeout(()=>scrollTo({top:scrollY+scr.getBoundingClientRect().top-150,behavior:"smooth"}),80)}}});
 sec.querySelector(".pairs").addEventListener("mouseleave",()=>{sec._n=null;activate(sec,null)});}
+
+/* ---------- H5: scale artboards to the phone width, before/after switch ---------- */
+const MQ=matchMedia("(max-width:760px)");
+function fit(){const k=MQ.matches?Math.min(1,(document.documentElement.clientWidth-32)/(375+42)):1;document.documentElement.style.setProperty("--k",k.toFixed(4))}
+fit();addEventListener("resize",()=>{fit();refresh()});
+for(const sc of document.querySelectorAll(".screens")){
+const seg=document.createElement("div");seg.className="mseg";
+seg.innerHTML='<button type="button" aria-pressed="true"><i style="background:var(--red)"></i>线上现状</button><button type="button" aria-pressed="false"><i style="background:var(--blue)"></i>优化方案 · 可点击</button>';
+sc.before(seg);const bs=[...seg.children];
+bs.forEach((b,i)=>b.addEventListener("click",()=>sc.scrollTo({left:i*sc.clientWidth,behavior:"smooth"})));
+sc.addEventListener("scroll",()=>{const i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));bs.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)))},{passive:true});}
 new ResizeObserver(refresh).observe(document.body);
 
 /* ---------- state + annotation mode ---------- */
