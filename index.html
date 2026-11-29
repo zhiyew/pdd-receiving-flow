@@ -518,12 +518,14 @@ body.bgray .frame[data-side="b"] .s>*:not(.hl){filter:grayscale(1);transition:fi
 
 
 /* ---------- H5 / phone layout ---------- */
+.hero,.end{padding-left:28px;padding-right:28px}
 .mseg{display:none}
 @media(max-width:760px){
+.hero,.end{padding-left:20px;padding-right:20px}
 html{-webkit-text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
-.wrap{padding:0 16px}
-.hero{padding:36px 0 28px}
+.wrap{padding:0 20px}
+.hero{padding-top:36px;padding-bottom:28px}
 .eyebrow{margin-bottom:14px}
 .goal{font-size:15px;margin-bottom:28px}
 .k3{gap:12px;margin-bottom:28px}
@@ -531,13 +533,13 @@ body{-webkit-tap-highlight-color:transparent}
 .k3 .kn{font-size:24px;margin-bottom:8px}
 .strat>div{padding:14px 18px}
 /* toolbar: two compact rows that scroll sideways */
-.bar .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px 16px 6px}
-.stw{gap:8px;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:8px 20px 6px}
+.stw{gap:8px;margin:0 -20px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
 .stw::-webkit-scrollbar,.nav::-webkit-scrollbar,.screens::-webkit-scrollbar,.mx::-webkit-scrollbar{display:none}
 .stl{display:none}
 .sts{flex:none;padding:3px;gap:2px;border-radius:12px}
 .sts button{min-height:34px;padding:0 11px;font-size:14px;white-space:nowrap;gap:6px;border-radius:9px}
-.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 10px}
+.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 14px}
 .nav a{white-space:nowrap;font-size:13px;padding:4px 8px}
 .legend{display:none}
 /* sections */
@@ -560,9 +562,9 @@ body{-webkit-tap-highlight-color:transparent}
 .pc{padding:14px 16px}
 .pc h3{font-size:15px}
 /* matrix: swipe sideways, edge to edge */
-.mx{grid-template-columns:40px repeat(3,188px);gap:12px 14px;padding:18px 16px;margin:0 -16px;border-radius:0}
+.mx{grid-template-columns:40px repeat(3,188px);gap:12px 14px;padding:18px 20px;margin:0 -20px;border-radius:0}
 .mx .rh2{font-size:13px}
-.end{margin-top:24px;padding:20px 0 40px}
+.end{margin-top:24px;padding-top:20px;padding-bottom:40px}
 }
 </style>
 </head>
@@ -885,7 +887,7 @@ sec.querySelector(".pairs").addEventListener("mouseleave",()=>{sec._n=null;activ
 
 /* ---------- H5: scale artboards to the phone width, before/after switch ---------- */
 const MQ=matchMedia("(max-width:760px)");
-function fit(){const k=MQ.matches?Math.min(1,(document.documentElement.clientWidth-32)/(375+42)):1;document.documentElement.style.setProperty("--k",k.toFixed(4))}
+function fit(){const k=MQ.matches?Math.min(1,(document.documentElement.clientWidth-40)/(375+42)):1;document.documentElement.style.setProperty("--k",k.toFixed(4))}
 fit();addEventListener("resize",()=>{fit();refresh()});
 for(const sc of document.querySelectorAll(".screens")){
 const seg=document.createElement("div");seg.className="mseg";
